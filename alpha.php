@@ -9,7 +9,7 @@ $redis = new Redis();
 $redis->connect($config['redis']['host'], $config['redis']['port']);
 //$redis->auth('VpmXkCxeLayffLqOYkxKJQzvSJRjlEjR');
 
-// Проверка блокировки
+ // Проверка блокировки
  if ($redis->get('alpha_running')) {
     echo json_encode(['status' => 'already_running']);
     exit;
@@ -17,7 +17,7 @@ $redis->connect($config['redis']['host'], $config['redis']['port']);
 
 // Устанавливаем ключ на 5 секунд, чтобы заблокировать повторный запуск
 //$redis->setex('alpha_running', 5, 1); 
-$redis->set('alpha_running', 1);
+$redis->set('alpha_running', 1); 
 
 try {
     $db = new PDO(
@@ -32,9 +32,13 @@ try {
     exit;
 }
 
+
+$random_pr = random_int(1, 5);
+$random_count = random_int(1, 20);
+
 // Получаем данные из запроса
-$product_id = $_POST['product_id'] ?? 1; // по умолчанию 1
-$quantity   = $_POST['quantity'] ?? 1;   // по умолчанию 1
+$product_id = $_POST['product_id'] ?? $random_pr; // по умолчанию 1
+$quantity   = $_POST['quantity'] ?? $random_count;   // по умолчанию 1
 
 try {
     $now = date('Y-m-d H:i:s');
